@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avaliação Física — Otavio Mani</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e13;
+    --surface: #141820;
+    --surface2: #1c2230;
+    --border: #242c3d;
+    --accent: #c8f55a;
+    --accent2: #5af5b4;
+    --text: #e8edf5;
+    --muted: #7a8499;
+    --danger: #ff5c5c;
+    --pro: #f5a623;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0f1a10 0%, #0b1620 50%, #0e0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(200,245,90,0.08) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,245,90,0.1);
+    border: 1px solid rgba(200,245,90,0.3);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  /* MAIN */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-top: 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--accent);
+    background: rgba(200,245,90,0.08);
+    border: 1px solid rgba(200,245,90,0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .section-header p {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .pro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--pro);
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  /* FIELD */
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .field label .req {
+    color: var(--accent);
+    margin-left: 3px;
+    font-weight: 700;
+  }
+  .field label .hint {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  input[type="number"],
+  textarea,
+  select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    padding: 13px 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200,245,90,0.1);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  textarea { resize: vertical; min-height: 100px; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width: 600px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* RADIO / CHECKBOX CARDS */
+  .option-group { display: flex; flex-direction: column; gap: 10px; }
+  .option-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+  .option-card:hover { border-color: rgba(200,245,90,0.4); }
+  .option-card input { display: none; }
+  .option-card .mark {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .option-card.checkbox .mark { border-radius: 5px; }
+  .option-card.selected {
+    border-color: var(--accent);
+    background: rgba(200,245,90,0.05);
+  }
+  .option-card.selected .mark {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .option-card.selected .mark::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--bg);
+  }
+  .option-card span { font-size: 0.9rem; color: var(--text); }
+
+  /* DAYS GRID */
+  .days-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .day-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .day-btn:hover { border-color: rgba(200,245,90,0.4); color: var(--text); }
+  .day-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+  /* TOGGLE */
+  .toggle-group { display: flex; gap: 10px; }
+  .toggle-btn {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 12px;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .toggle-btn:hover { border-color: rgba(200,245,90,0.4); }
+  .toggle-btn.yes.active { background: rgba(90,245,180,0.1); border-color: var(--accent2); color: var(--accent2); }
+  .toggle-btn.no.active { background: rgba(255,92,92,0.08); border-color: var(--danger); color: var(--danger); }
+
+  /* CONDITIONAL */
+  .conditional {
+    border-left: 2px solid var(--accent);
+    margin-top: 16px;
+    padding-left: 20px;
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .conditional.show { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:none} }
+
+  /* WATER SCALE */
+  .water-options { display: flex; flex-wrap: wrap; gap: 10px; }
+  .water-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    transition: all 0.15s;
+  }
+  .water-btn.active { background: rgba(90,245,245,0.08); border-color: #5af5f5; color: #5af5f5; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0 0;
+  }
+
+  /* PRO SECTION */
+  .pro-section {
+    background: linear-gradient(135deg, rgba(245,166,35,0.05) 0%, rgba(20,24,32,0) 60%);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .pro-section .section-header { border-bottom-color: rgba(245,166,35,0.15); }
+  .pro-section .section-num { color: var(--pro); background: rgba(245,166,35,0.1); border-color: rgba(245,166,35,0.3); }
+
+  /* SUBMIT */
+  .submit-area {
+    margin-top: 56px;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: var(--bg);
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 16px 40px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(200,245,90,0.3); }
+  .submit-btn:active { transform: none; }
+  .submit-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* SUCCESS */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11,14,19,0.95);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .success-overlay.show { display: flex; }
+  .success-box { max-width: 400px; }
+  .success-icon {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    animation: pop 0.5s cubic-bezier(.175,.885,.32,1.275);
+  }
+  @keyframes pop { from{transform:scale(0)} to{transform:scale(1)} }
+  .success-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .success-box p { color: var(--muted); font-size: 0.95rem; }
+
+  /* FOOTER */
+  .form-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+    padding: 24px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<div class="hero">
+  <div class="hero-badge"><span></span> Otavio Mani · Personal Trainer</div>
+  <h1>Avaliação<br><em>Física</em> Completa</h1>
+  <p>Preencha com atenção. Suas respostas são a base para a montagem do treino ideal para você.</p>
+</div>
+
+<form id="mainForm" action="https://formspree.io/f/mqegopbp" method="POST" onsubmit="handleSubmit(event)">
+<div class="container">
+
+  <!-- SEÇÃO 1: DADOS PESSOAIS -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div>
+        <h2>Dados Pessoais</h2>
+        <p>Informações básicas para identificação e contato.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Nome completo <span class="req">*</span></label>
+      <input type="text" name="nome_completo" placeholder="Seu nome completo" required>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Data de nascimento <span class="req">*</span></label>
+        <input type="date" name="data_nascimento" required>
+      </div>
+      <div class="field">
+        <label>Profissão</label>
+        <input type="text" name="profissao" placeholder="Ex: Advogado, Designer...">
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Telefone / WhatsApp <span class="req">*</span></label>
+        <input type="text" name="telefone" placeholder="(00) 00000-0000" required>
+      </div>
+      <div class="field">
+        <label>E-mail <span class="req">*</span></label>
+        <input type="email" name="email" placeholder="seu@email.com" required>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEÇÃO 2: OBJETIVO -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <h2>Objetivo do Treino</h2>
+        <p>Selecione seu principal foco. Isso orienta toda a periodização.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Qual é o seu objetivo principal? <span class="req">*</span></label>
+      <div class="option-group" id="objectiveGroup">
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="emagrecimento">
+          <div class="mark"></div>
+          <span>🔥 Emagrecimento</span>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="hipertrofia">
+          <div class="mark"></div>
+          <span>💪 Hipertrofia (ganho de massa muscular)</span>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="condicionamento">
+          <div class="mark"></div>
+          <span>🏃 Condicionamento físico geral</span>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="reabilitacao">
+          <div class="mark"></div>
+          <span>🩺 Reabilitação / Saúde terapêutica</span>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="performance">
+          <div class="mark"></div>
+          <span>🏆 Performance esportiva</span>
+        </label>
+        <label class="option-card" onclick="selectOption(this,'objectiveGroup')">
+          <input type="radio" name="objetivo" value="outro">
+          <div class="mark"></div>
+          <span>✏️ Outro</span>
+        </label>
+      </div>
+      <div class="conditional" id="outroObjetivo">
+        <div class="field" style="margin-top:12px">
+          <label>Descreva seu objetivo</label>
+          <textarea name="objetivo_outro" placeholder="Conte com suas palavras o que deseja alcançar..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEÇÃO 3: HISTÓRICO DE SAÚDE -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <h2>Histórico de Saúde</h2>
+        <p>Fundamental para garantir um treino seguro e eficaz.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Possui alguma lesão ou dor musculoesquelética? <span class="req">*</span>
+        <span class="hint">Ex: joelho, lombar, ombro, tornozelo...</span>
+      </label>
+      <div class="toggle-group">
+        <div class="toggle-btn yes" onclick="toggleYesNo(this,'lesaoSim','lesaoDetails')">Sim</div>
+        <div class="toggle-btn no" onclick="toggleYesNo(this,'lesaoNao',null)">Não</div>
+      </div>
+      <input type="hidden" id="lesaoSim" name="lesao" value="">
+      <input type="hidden" id="lesaoNao">
+
+      <div class="conditional" id="lesaoDetails">
+        <div class="field" style="margin-top:12px">
+          <label>Qual região? Há quanto tempo? Tem laudo médico? <span class="req">*</span></label>
+          <textarea name="lesao_detalhes" placeholder="Descreva a lesão, a região afetada e se há restrição médica para atividades..."></textarea>
+        </div>
+        <div class="field">
+          <label>Já realizou fisioterapia ou tratamento?</label>
+          <div class="toggle-group">
+            <div class="toggle-btn yes" onclick="toggleYesNo(this,'fisioSim','fisioDetails')">Sim</div>
+            <div class="toggle-btn no" onclick="toggleYesNo(this,'fisioNao',null)">Não / Em curso</div>
+          </div>
+          <input type="hidden" id="fisioSim" name="fisioterapia" value="">
+          <input type="hidden" id="fisioNao">
+          <div class="conditional" id="fisioDetails">
+            <div class="field" style="margin-top:12px">
+              <label>Qual foi o tratamento realizado?</label>
+              <textarea name="fisioterapia_detalhes" placeholder="Descreva o tipo de tratamento e o resultado obtido..." style="min-height:80px"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Possui doença diagnosticada? <span class="req">*</span>
+        <span class="hint">Ex: diabetes, hipertensão, cardiopatia, escoliose...</span>
+      </label>
+      <div class="toggle-group">
+        <div class="toggle-btn yes" onclick="toggleYesNo(this,'doencaSim','doencaDetails')">Sim</div>
+        <div class="toggle-btn no" onclick="toggleYesNo(this,'doencaNao',null)">Não</div>
+      </div>
+      <input type="hidden" id="doencaSim" name="doenca" value="">
+      <div class="conditional" id="doencaDetails">
+        <div class="field" style="margin-top:12px">
+          <label>Qual diagnóstico? Está sob acompanhamento médico?</label>
+          <textarea name="doenca_detalhes" placeholder="Descreva a(s) condição(ões) de saúde e se há restrições para atividade física..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Faz uso de algum medicamento? <span class="req">*</span>
+        <span class="hint">Alguns medicamentos afetam a frequência cardíaca e o desempenho.</span>
+      </label>
+      <div class="toggle-group">
+        <div class="toggle-btn yes" onclick="toggleYesNo(this,'medSim','medDetails')">Sim</div>
+        <div class="toggle-btn no" onclick="toggleYesNo(this,'medNao',null)">Não</div>
+      </div>
+      <input type="hidden" id="medSim" name="medicamento" value="">
+      <div class="conditional" id="medDetails">
+        <div class="field" style="margin-top:12px">
+          <label>Qual(is) medicamento(s) e para qual finalidade?</label>
+          <textarea name="medicamento_detalhes" placeholder="Nome do medicamento, dosagem e motivo do uso..." style="min-height:80px"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEÇÃO 4: HÁBITOS DIÁRIOS -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <h2>Hábitos Diários</h2>
+        <p>Seu estilo de vida impacta diretamente os resultados do treino.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Pratica alguma atividade física atualmente? <span class="req">*</span></label>
+      <div class="toggle-group">
+        <div class="toggle-btn yes" onclick="toggleYesNo(this,'atividadeSim','atividadeDetails')">Sim</div>
+        <div class="toggle-btn no" onclick="toggleYesNo(this,'atividadeNao',null)">Não (sedentário)</div>
+      </div>
+      <input type="hidden" id="atividadeSim" name="atividade_fisica" value="">
+      <input type="hidden" id="atividadeNao">
+      <div class="conditional" id="atividadeDetails">
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+          <div class="field" style="margin:0">
+            <label>Qual(is) atividade(s)?</label>
+            <input type="text" name="atividade_tipo" placeholder="Ex: caminhada, musculação, ciclismo...">
+          </div>
+          <div class="field" style="margin:0">
+            <label>Frequência semanal</label>
+            <div class="option-group" id="freqGroup">
+              <label class="option-card" onclick="selectOption(this,'freqGroup')"><input type="radio" name="frequencia" value="1-2"><div class="mark"></div><span>1 a 2x por semana</span></label>
+              <label class="option-card" onclick="selectOption(this,'freqGroup')"><input type="radio" name="frequencia" value="3-4"><div class="mark"></div><span>3 a 4x por semana</span></label>
+              <label class="option-card" onclick="selectOption(this,'freqGroup')"><input type="radio" name="frequencia" value="5+"><div class="mark"></div><span>5x ou mais por semana</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>
+          Horas de sono por noite <span class="req">*</span>
+          <span class="hint">Sono impacta recuperação muscular</span>
+        </label>
+        <input type="text" name="horas_sono" placeholder="Ex: 7 horas" required>
+      </div>
+      <div class="field">
+        <label>Nível de estresse percebido <span class="req">*</span></label>
+        <select name="nivel_estresse" required>
+          <option value="" disabled selected>Selecione...</option>
+          <option value="baixo">🟢 Baixo</option>
+          <option value="moderado">🟡 Moderado</option>
+          <option value="alto">🟠 Alto</option>
+          <option value="muito-alto">🔴 Muito alto</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Consumo de água diário <span class="req">*</span></label>
+      <div class="water-options">
+        <div class="water-btn" onclick="selectWater(this)">Menos de 1L</div>
+        <div class="water-btn" onclick="selectWater(this)">1 a 1,5L</div>
+        <div class="water-btn" onclick="selectWater(this)">1,5 a 2L</div>
+        <div class="water-btn" onclick="selectWater(this)">2 a 3L</div>
+        <div class="water-btn" onclick="selectWater(this)">Mais de 3L</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Segue algum protocolo alimentar?
+        <span class="hint">Ex: dieta low carb, vegetarianismo, acompanhamento com nutricionista...</span>
+      </label>
+      <textarea name="habitos_alimentares" placeholder="Descreva brevemente seus hábitos alimentares ou deixe em branco..." style="min-height:80px"></textarea>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEÇÃO 5: DISPONIBILIDADE -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <h2>Disponibilidade de Treino</h2>
+        <p>Para montar a periodização ideal dentro da sua rotina.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Dias disponíveis para treinar <span class="req">*</span></label>
+      <div class="days-grid">
+        <div class="day-btn" onclick="toggleDay(this)">Seg</div>
+        <div class="day-btn" onclick="toggleDay(this)">Ter</div>
+        <div class="day-btn" onclick="toggleDay(this)">Qua</div>
+        <div class="day-btn" onclick="toggleDay(this)">Qui</div>
+        <div class="day-btn" onclick="toggleDay(this)">Sex</div>
+        <div class="day-btn" onclick="toggleDay(this)">Sáb</div>
+        <div class="day-btn" onclick="toggleDay(this)">Dom</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>
+          Horário preferencial <span class="req">*</span>
+          <span class="hint">Pico de testosterona e energia variam ao longo do dia</span>
+        </label>
+        <select name="horario_preferencial" required>
+          <option value="" disabled selected>Selecione...</option>
+          <option>🌅 Manhã (05h–09h)</option>
+          <option>☀️ Manhã (09h–12h)</option>
+          <option>🌤️ Tarde (12h–17h)</option>
+          <option>🌆 Noite (17h–20h)</option>
+          <option>🌙 Noite (20h–23h)</option>
+          <option>🔄 Horário variável</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>
+          Duração esperada por sessão
+          <span class="hint">Ajuda a dimensionar volume e intensidade</span>
+        </label>
+        <select name="duracao_sessao">
+          <option value="" disabled selected>Selecione...</option>
+          <option>Até 30 min</option>
+          <option>45 min</option>
+          <option>1 hora</option>
+          <option>1h30 ou mais</option>
+          <option>Sem preferência</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Local de treino <span class="req">*</span></label>
+      <div class="option-group" id="localGroup">
+        <label class="option-card" onclick="selectOption(this,'localGroup')"><input type="radio" name="local" value="academia"><div class="mark"></div><span>🏋️ Academia</span></label>
+        <label class="option-card" onclick="selectOption(this,'localGroup')"><input type="radio" name="local" value="casa"><div class="mark"></div><span>🏠 Em casa</span></label>
+        <label class="option-card" onclick="selectOption(this,'localGroup')"><input type="radio" name="local" value="ar-livre"><div class="mark"></div><span>🌿 Ao ar livre</span></label>
+        <label class="option-card" onclick="selectOption(this,'localGroup')"><input type="radio" name="local" value="hibrido"><div class="mark"></div><span>🔀 Híbrido</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SEÇÃO 6: INFORMAÇÕES ADICIONAIS -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <h2>Informações Adicionais</h2>
+        <p>Qualquer detalhe extra que queira compartilhar com o seu personal.</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Já teve experiência ruim com treino ou personal trainer?
+        <span class="hint">Isso nos ajuda a tornar sua experiência ainda melhor.</span>
+      </label>
+      <div class="toggle-group">
+        <div class="toggle-btn yes" onclick="toggleYesNo(this,'expSim','expDetails')">Sim</div>
+        <div class="toggle-btn no" onclick="toggleYesNo(this,'expNao',null)">Não</div>
+      </div>
+      <input type="hidden" id="expSim" name="experiencia_ruim" value="">
+      <input type="hidden" id="expNao">
+      <div class="conditional" id="expDetails">
+        <div class="field" style="margin-top:12px">
+          <label>Conte o que aconteceu</label>
+          <textarea name="experiencia_ruim_detalhes" placeholder="Descreva brevemente para que possamos evitar..." style="min-height:80px"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>
+        Qual é o seu maior desafio hoje em relação ao corpo ou saúde?
+        <span class="hint">Seja honesto — isso é entre você e seu personal.</span>
+      </label>
+      <textarea name="maior_desafio" placeholder="Ex: falta de disciplina, dificuldade em perder gordura na barriga, cansaço no dia a dia..." style="min-height:100px"></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        O que te motivou a buscar um personal trainer agora?
+      </label>
+      <textarea name="motivacao" placeholder="Ex: casamento, saúde, recomendação médica, autoestima..." style="min-height:80px"></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        Tem alguma dúvida ou recado para o Otavio?
+      </label>
+      <textarea name="recado" placeholder="Fique à vontade para escrever o que quiser..." style="min-height:80px"></textarea>
+    </div>
+
+    <!-- TERMO DE CONSENTIMENTO -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:8px;">
+      <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;margin-bottom:14px;">
+        Declaro que as informações fornecidas neste formulário são verdadeiras e completas. Estou ciente de que serão utilizadas exclusivamente pelo Personal Trainer Otavio Mani para elaboração do meu programa de treinamento personalizado.
+      </p>
+      <label class="option-card checkbox" onclick="toggleCheck(this,event)" style="border-color:rgba(200,245,90,0.2);">
+        <input type="checkbox" name="consentimento" value="Aceito os termos" required>
+        <div class="mark"></div>
+        <span style="font-size:0.85rem;">Li e concordo com os termos acima <span style="color:var(--accent);font-weight:700;">*</span></span>
+      </label>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- Hidden inputs for visual-only controls -->
+<input type="hidden" name="dias_treino" id="dias_treino">
+<input type="hidden" name="agua_diaria" id="agua_diaria">
+
+<div class="submit-area">
+  <button type="submit" class="submit-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    Enviar Avaliação
+  </button>
+  <div class="submit-note">Seus dados são confidenciais e usados exclusivamente para fins de treinamento.</div>
+</div>
+</form>
+
+<div class="form-footer">
+  Avaliação Física · Otavio Mani Personal Trainer<br>
+  Todos os dados são tratados com confidencialidade
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h2>Avaliação enviada!</h2>
+    <p>Seus dados foram recebidos com sucesso. Em breve entraremos em contato para dar início ao seu treino personalizado.</p>
+  </div>
+</div>
+
+<script>
+  // PROGRESS
+  function updateProgress() {
+    const inputs = document.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]), textarea, select');
+    let filled = 0;
+    inputs.forEach(i => { if(i.value && i.value.trim()) filled++; });
+    const pct = Math.min(100, Math.round((filled / inputs.length) * 100));
+    document.getElementById('progress').style.width = pct + '%';
+  }
+  document.addEventListener('input', updateProgress);
+
+  // INTERSECTION OBSERVER
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // RADIO SELECT
+  function selectOption(el, groupId) {
+    document.querySelectorAll('#'+groupId+' .option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    const radio = el.querySelector('input[type=radio]');
+    if(radio) radio.checked = true;
+    if(groupId === 'objectiveGroup') {
+      const outroCard = document.querySelector('#objectiveGroup .option-card:last-child');
+      document.getElementById('outroObjetivo').classList.toggle('show', el === outroCard);
+    }
+    updateProgress();
+  }
+
+  // CHECKBOX
+  function toggleCheck(el, event) {
+    if(event) event.preventDefault();
+    el.classList.toggle('selected');
+    const cb = el.querySelector('input[type=checkbox]');
+    if(cb) cb.checked = el.classList.contains('selected');
+  }
+
+  // YES/NO TOGGLE
+  function toggleYesNo(el, inputId, condId) {
+    const parent = el.closest('.field');
+    parent.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    if(condId) {
+      const cond = document.getElementById(condId);
+      if(cond) cond.classList.toggle('show', el.classList.contains('yes'));
+    }
+    const inp = document.getElementById(inputId);
+    if(inp) inp.value = el.textContent;
+    updateProgress();
+  }
+
+  // DAYS — toggle visual + sync hidden input
+  function toggleDay(el) {
+    el.classList.toggle('active');
+    const selected = [...document.querySelectorAll('.day-btn.active')].map(b => b.textContent);
+    document.getElementById('dias_treino').value = selected.join(', ');
+  }
+
+  // WATER — toggle visual + sync hidden input
+  function selectWater(el) {
+    document.querySelectorAll('.water-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('agua_diaria').value = el.textContent;
+  }
+
+  // IMC AUTO-CALC
+  const pesoInput = document.querySelector('input[name="peso_kg"]');
+  const altInput  = document.querySelector('input[name="altura_cm"]');
+  function calcIMC() {
+    const p = parseFloat(pesoInput?.value);
+    const a = parseFloat(altInput?.value) / 100;
+    if(p && a) {
+      const imc = (p / (a*a)).toFixed(1);
+      let cat = imc < 18.5 ? 'Abaixo do peso' : imc < 25 ? 'Peso normal' : imc < 30 ? 'Sobrepeso' : 'Obesidade';
+      document.getElementById('imc').value = imc + ' — ' + cat;
+    }
+  }
+  if(pesoInput) pesoInput.addEventListener('input', calcIMC);
+  if(altInput)  altInput.addEventListener('input', calcIMC);
+
+  // SUBMIT via fetch → Formspree
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Enviando...';
+
+    const form = document.getElementById('mainForm');
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch('https://formspree.io/f/mqegopbp', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if(res.ok) {
+        document.getElementById('successOverlay').classList.add('show');
+        form.reset();
+        // Reset visual states
+        document.querySelectorAll('.option-card.selected').forEach(c => c.classList.remove('selected'));
+        document.querySelectorAll('.toggle-btn.active').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.day-btn.active').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.water-btn.active').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.conditional.show').forEach(c => c.classList.remove('show'));
+      } else {
+        const json = await res.json();
+        const msg = json?.errors?.map(e => e.message).join(', ') || 'Erro ao enviar. Tente novamente.';
+        alert('⚠️ ' + msg);
+        btn.disabled = false;
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Enviar Avaliação';
+      }
+    } catch(err) {
+      alert('⚠️ Falha de conexão. Verifique sua internet e tente novamente.');
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Enviar Avaliação';
+    }
+  }
+</script>
+</body>
+</html>
